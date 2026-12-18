@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andaaz Se — Voice-to-Recipe Kitchen Agent</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="badge">Voice-to-Recipe Kitchen Agent</p>
+      <h1>Andaaz Se</h1>
+      <p class="subtitle">
+        Upload a short cooking clip with Hindi, Hinglish, or English commentary.
+        We turn kitchen intuition into visual checkpoints and beginner-proof steps.
+      </p>
+    </header>
+
+    <section class="card upload-card">
+      <h2>Upload Cooking Video</h2>
+      <label class="file-drop" for="videoInput">
+        <input type="file" id="videoInput" accept="video/*" />
+        <span id="fileName">Choose a short cooking video (.mp4, .mov, .webm)</span>
+      </label>
+
+      <button id="uploadBtn" class="btn-primary" type="button">
+        Create Recipe Card
+      </button>
+
+      <div id="progressContainer" class="progress-wrap hidden">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="statusText" class="status-text">Preparing upload...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

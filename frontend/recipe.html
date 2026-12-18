@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Card — Andaaz Se</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; Upload Another Recipe</a>
+    </nav>
+
+    <header class="recipe-header">
+      <h1 id="recipeTitle">Loading recipe...</h1>
+      <span id="recipeStatus" class="status-pill">LOADING</span>
+    </header>
+
+    <section class="card">
+      <h2>Ingredients (Andaaz &rarr; Practical Ranges)</h2>
+      <ul id="ingredientsList" class="ingredients-list"></ul>
+    </section>
+
+    <section class="steps-section">
+      <h2>Visual Checkpoints &amp; Steps</h2>
+      <div id="stepsContainer" class="steps-grid"></div>
+    </section>
+
+    <aside class="card qa-drawer">
+      <h2>Kitchen Q&amp;A Helper</h2>
+      <p class="subtitle">Ask about ingredient swaps, flame level, or sensory cues.</p>
+      <div id="qaHistory" class="qa-history"></div>
+      <form id="qaForm" class="qa-form">
+        <input
+          type="text"
+          id="qaInput"
+          placeholder="e.g., I don't have khoya, what can I substitute?"
+          required
+        />
+        <button type="submit" class="btn-primary">Ask</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/recipe.js"></script>
+</body>
+</html>
