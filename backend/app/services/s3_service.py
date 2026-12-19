@@ -43,6 +43,6 @@ def download_file(key: str, destination: Path) -> Path:
 
 def upload_file(source: Path, key: str, content_type: str | None = None) -> str:
     """Upload a local file to S3 and return its key."""
-    extra_args = {"ContentType": content_type} if content_type else None
-    _s3_client.upload_file(str(source), settings.s3_bucket, key, ExtraArgs=extra_args)
+    kwargs = {"ExtraArgs": {"ContentType": content_type}} if content_type else {}
+    _s3_client.upload_file(str(source), settings.s3_bucket, key, **kwargs)
     return key

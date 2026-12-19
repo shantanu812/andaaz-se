@@ -1,7 +1,26 @@
-"""FFmpeg helpers for audio stripping and cue-timestamp JPEG frame extraction."""
+"""FFmpeg helpers for duration probing, audio stripping, and cue-timestamp frame extraction."""
 
 from pathlib import Path
 import subprocess
+
+
+def get_video_duration(video_path: Path) -> float:
+    """Return video duration in seconds using ffprobe, or 0.0 if unavailable."""
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(video_path),
+    ]
+    result = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    try:
+        return max(0.0, float(result.stdout.strip()))
+    except ValueError:
+        return 0.0
 
 
 def extract_frame_at_timestamp(

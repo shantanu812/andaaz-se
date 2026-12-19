@@ -4,6 +4,7 @@ const uploadBtn = document.getElementById("uploadBtn");
 const progressContainer = document.getElementById("progressContainer");
 const progressFill = document.getElementById("progressFill");
 const statusText = document.getElementById("statusText");
+const recentRecipesList = document.getElementById("recentRecipesList");
 
 const { API_BASE_URL } = window.ANDAAZ_CONFIG;
 
@@ -11,6 +12,36 @@ videoInput.addEventListener("change", () => {
   const file = videoInput.files?.[0];
   fileNameEl.textContent = file ? file.name : "Choose a short cooking video (.mp4, .mov, .webm)";
 });
+
+async function loadRecentRecipes() {
+  if (!recentRecipesList) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/recipes`);
+    if (!res.ok) throw new Error("Failed to load recipes");
+    const recipes = await res.json();
+    recentRecipesList.innerHTML = "";
+
+    const readyRecipes = recipes.filter((r) => r.status === "READY");
+    if (readyRecipes.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "No completed recipes yet. Upload a cooking clip above!";
+      recentRecipesList.appendChild(li);
+      return;
+    }
+
+    readyRecipes.forEach((recipe) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `recipe.html?id=${encodeURIComponent(recipe.recipe_id)}`;
+      link.className = "back-link";
+      link.textContent = recipe.title || `Recipe ${recipe.recipe_id.slice(0, 8)}`;
+      li.appendChild(link);
+      recentRecipesList.appendChild(li);
+    });
+  } catch {
+    recentRecipesList.innerHTML = "<li>Connect backend to view saved recipes.</li>";
+  }
+}
 
 function uploadToS3(uploadUrl, file, onProgress) {
   return new Promise((resolve, reject) => {
@@ -42,6 +73,7 @@ async function pollRecipeStatus(recipeId) {
       } else if (data.status === "FAILED") {
         clearInterval(interval);
         statusText.textContent = `Processing failed: ${data.error_message || "Unknown error"}`;
+        uploadBtn.disabled = false;
       }
     } catch (err) {
       statusText.textContent = `Polling error: ${err.message}`;
@@ -89,3 +121,5 @@ uploadBtn.addEventListener("click", async () => {
     uploadBtn.disabled = false;
   }
 });
+
+loadRecentRecipes();

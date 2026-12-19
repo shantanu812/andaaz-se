@@ -25,7 +25,7 @@
         "dynamodb:Scan",
         "dynamodb:Query"
       ],
-      "Resource": "arn:aws:dynamodb:*:*:table/AndaazRecipes"
+      "Resource": "arn:aws:dynamodb:ap-south-1:*:table/AndaazRecipes"
     },
     {
       "Sid": "TranscribeBatchAccess",
@@ -44,6 +44,14 @@
         "bedrock:InvokeModelWithResponseStream"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "LambdaSelfInvoke",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:InvokeFunction"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:*:function:andaaz-se-*"
     }
   ]
 }

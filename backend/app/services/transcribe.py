@@ -10,7 +10,7 @@ _transcribe = boto3.client("transcribe", region_name=settings.aws_region)
 
 def start_hinglish_transcription(recipe_id: str, raw_s3_key: str) -> str:
     """Start an Amazon Transcribe job supporting Hindi and Indian English."""
-    job_name = f"andaaz-{recipe_id}"
+    job_name = f"andaaz-{recipe_id}-{int(time.time())}"
     media_uri = f"s3://{settings.s3_bucket}/{raw_s3_key}"
     output_key = f"transcripts/{recipe_id}.json"
 

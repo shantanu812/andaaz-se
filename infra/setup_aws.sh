@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AWS_REGION="${AWS_REGION:-us-east-1}"
+AWS_REGION="${AWS_REGION:-ap-south-1}"
 UNIQUE_SUFFIX="${UNIQUE_SUFFIX:-$(date +%s)}"
 BUCKET_NAME="${S3_BUCKET:-andaaz-se-media-${UNIQUE_SUFFIX}}"
 DDB_TABLE="${DDB_TABLE:-AndaazRecipes}"
@@ -34,15 +34,16 @@ aws s3api put-bucket-cors \
   --bucket "${BUCKET_NAME}" \
   --cors-configuration "file://${SCRIPT_DIR}/s3-cors.json"
 
-# 2. Create DynamoDB table (On-Demand)
+# 2. Create DynamoDB table (Provisioned)
 aws dynamodb create-table \
   --table-name "${DDB_TABLE}" \
   --attribute-definitions AttributeName=recipe_id,AttributeType=S \
   --key-schema AttributeName=recipe_id,KeyType=HASH \
-  --billing-mode PAY_PER_REQUEST \
+  --billing-mode PROVISIONED \
+  --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5 \
   --region "${AWS_REGION}"
 
 echo "Waiting for DynamoDB table to become active..."
 aws dynamodb wait table-exists --table-name "${DDB_TABLE}" --region "${AWS_REGION}"
 
-echo "Done! Set S3_BUCKET=${BUCKET_NAME} and DDB_TABLE=${DDB_TABLE} in backend/.env"
+echo "Done! Set AWS_REGION=${AWS_REGION}, S3_BUCKET=${BUCKET_NAME}, and DDB_TABLE=${DDB_TABLE} in backend/.env"

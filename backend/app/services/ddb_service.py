@@ -1,5 +1,7 @@
 """Amazon DynamoDB persistence layer for AndaazRecipes."""
 
+from decimal import Decimal
+import json
 import boto3
 
 from app.config import settings
@@ -46,8 +48,9 @@ def update_status(
 
 
 def save_recipe_card(recipe: RecipeCard) -> None:
-    """Persist a completed RecipeCard in DynamoDB."""
-    _table.put_item(Item=recipe.model_dump(exclude_none=True))
+    """Persist a completed RecipeCard in DynamoDB with Decimal-safe numbers."""
+    item = json.loads(recipe.model_dump_json(exclude_none=True), parse_float=Decimal)
+    _table.put_item(Item=item)
 
 
 def get_recipe(recipe_id: str) -> RecipeCard | None:

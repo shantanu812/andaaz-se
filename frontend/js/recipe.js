@@ -10,6 +10,26 @@ const qaHistoryEl = document.getElementById("qaHistory");
 const qaForm = document.getElementById("qaForm");
 const qaInput = document.getElementById("qaInput");
 
+function appendLabeledText(parent, label, value) {
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = `${label}: `;
+  p.appendChild(strong);
+  p.appendChild(document.createTextNode(value || ""));
+  parent.appendChild(p);
+}
+
+function appendQaMessage(sender, text) {
+  const msg = document.createElement("div");
+  msg.className = "qa-message";
+  const strong = document.createElement("strong");
+  strong.textContent = `${sender}: `;
+  msg.appendChild(strong);
+  msg.appendChild(document.createTextNode(text));
+  qaHistoryEl.appendChild(msg);
+  return msg;
+}
+
 function renderRecipe(recipe) {
   titleEl.textContent = recipe.title || "Untitled Recipe";
   statusEl.textContent = recipe.status;
@@ -17,7 +37,18 @@ function renderRecipe(recipe) {
   ingredientsEl.innerHTML = "";
   (recipe.ingredients || []).forEach((ing) => {
     const li = document.createElement("li");
-    li.innerHTML = `<strong>${ing.item}</strong>: ${ing.practical_range} <em>("${ing.spoken_phrase}")</em>${ing.notes ? ` — ${ing.notes}` : ""}`;
+    const strong = document.createElement("strong");
+    strong.textContent = ing.item;
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(`: ${ing.practical_range} `));
+
+    const em = document.createElement("em");
+    em.textContent = `("${ing.spoken_phrase}")`;
+    li.appendChild(em);
+
+    if (ing.notes) {
+      li.appendChild(document.createTextNode(` — ${ing.notes}`));
+    }
     ingredientsEl.appendChild(li);
   });
 
@@ -25,14 +56,35 @@ function renderRecipe(recipe) {
   (recipe.steps || []).forEach((step) => {
     const card = document.createElement("article");
     card.className = "card step-card";
-    card.innerHTML = `
-      <h3>Step ${step.step_number}</h3>
-      <p>${step.instruction}</p>
-      <p><strong>Andaaz Cue:</strong> ${step.andaaz_cue}</p>
-      <p><strong>Sensory Check:</strong> ${step.sensory_check}</p>
-      ${step.warning ? `<div class="warning-box"><strong>Watch out:</strong> ${step.warning}</div>` : ""}
-      ${step.frame_url ? `<img src="${step.frame_url}" alt="Step ${step.step_number} visual checkpoint" />` : ""}
-    `;
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Step ${step.step_number} (${Number(step.timestamp_sec || 0).toFixed(1)}s)`;
+    card.appendChild(heading);
+
+    const instr = document.createElement("p");
+    instr.textContent = step.instruction;
+    card.appendChild(instr);
+
+    appendLabeledText(card, "Andaaz Cue", step.andaaz_cue);
+    appendLabeledText(card, "Sensory Check", step.sensory_check);
+
+    if (step.warning) {
+      const warn = document.createElement("div");
+      warn.className = "warning-box";
+      const warnLabel = document.createElement("strong");
+      warnLabel.textContent = "Watch out: ";
+      warn.appendChild(warnLabel);
+      warn.appendChild(document.createTextNode(step.warning));
+      card.appendChild(warn);
+    }
+
+    if (step.frame_url) {
+      const img = document.createElement("img");
+      img.src = step.frame_url;
+      img.alt = `Step ${step.step_number} visual checkpoint`;
+      card.appendChild(img);
+    }
+
     stepsEl.appendChild(card);
   });
 }
@@ -56,23 +108,21 @@ qaForm.addEventListener("submit", async (e) => {
   const question = qaInput.value.trim();
   if (!question || !recipeId) return;
 
-  const userMsg = document.createElement("div");
-  userMsg.className = "qa-message";
-  userMsg.innerHTML = `<strong>You:</strong> ${question}`;
-  qaHistoryEl.appendChild(userMsg);
+  appendQaMessage("You", question);
   qaInput.value = "";
+  const pendingMsg = appendQaMessage("Andaaz Se", "Thinking...");
 
-  const res = await fetch(`${API_BASE_URL}/api/recipes/${encodeURIComponent(recipeId)}/ask`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question }),
-  });
-  const data = await res.json();
-
-  const botMsg = document.createElement("div");
-  botMsg.className = "qa-message";
-  botMsg.innerHTML = `<strong>Andaaz Se:</strong> ${data.answer || "Could not get a response."}`;
-  qaHistoryEl.appendChild(botMsg);
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/recipes/${encodeURIComponent(recipeId)}/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    const data = await res.json();
+    pendingMsg.lastChild.textContent = data.answer || "Could not get a response.";
+  } catch (err) {
+    pendingMsg.lastChild.textContent = `Error: ${err.message}`;
+  }
 });
 
 loadRecipe();

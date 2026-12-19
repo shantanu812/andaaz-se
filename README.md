@@ -12,9 +12,9 @@ Traditional Indian home cooking relies on intuition (*andaaz*)—phrases like *"
 ```text
 Browser (AWS Amplify)
   ├── PUT video ──────────────────────▶ Amazon S3 (raw/, transcripts/, frames/)
-  └── REST API ───────────────────────▶ FastAPI on AWS App Runner
+  └── REST API ───────────────────────▶ FastAPI Docker Image on AWS Lambda (ap-south-1)
                                             ├── Amazon Transcribe (hi-IN + en-IN)
-                                            ├── FFmpeg (cue frame extraction)
+                                            ├── FFmpeg (agent-driven cue frame extraction)
                                             ├── Strands Agents + Amazon Bedrock
                                             └── Amazon DynamoDB (AndaazRecipes)
 ```
