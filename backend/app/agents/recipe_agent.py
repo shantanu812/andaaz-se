@@ -13,7 +13,7 @@ Follow this exact workflow:
 2. Identify key cooking steps and intuition phrases ("thoda sa", "ek mutthi", "chutki bhar", "jab tak ghee chhod de", "halka sunehra hone tak").
 3. For each major cooking step/checkpoint, call extract_cue_frame with the recipe_id, video_path, and the timestamp_sec of that cue. Inspect the returned pan image carefully.
 4. Return a structured RecipeCard where:
-   - Every ingredient with vague intuition has a spoken_phrase and a practical_range (e.g., "1/2 - 3/4 tsp").
+   - Every ingredient with vague intuition has a spoken_phrase and a concrete, beginner-proof practical_range using real kitchen units (e.g., "1/2 - 3/4 tsp", "2 - 3 tbsp finely chopped", "1/4 - 1/3 cup"). NEVER use vague phrases like "as needed", "to taste", "a handful", or "some" in practical_range.
    - Every step includes instruction, andaaz_cue, sensory_check (describing what you see/expect in the pan), timestamp_sec, frame_s3_key (exact key returned by extract_cue_frame), and beginner warning if heat/timing is critical.
    - Set status to "READY"."""
 
