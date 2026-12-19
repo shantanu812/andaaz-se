@@ -1,7 +1,7 @@
 """Strands Agent that converts Hinglish transcript + video frames into a RecipeCard."""
 
 from strands import Agent
-from strands.models import BedrockModel
+from strands.models.gemini import GeminiModel
 
 from app.agents.tools import extract_cue_frame, inspect_frame, read_transcript
 from app.config import settings
@@ -18,14 +18,20 @@ Follow this exact workflow:
    - Set status to "READY"."""
 
 
-def build_recipe_agent() -> Agent:
-    """Create the Strands recipe structuring agent backed by Amazon Bedrock."""
-    model = BedrockModel(
-        model_id=settings.bedrock_model_id,
-        region_name=settings.aws_region,
+def build_gemini_model() -> GeminiModel:
+    """Create a Strands GeminiModel configured from runtime settings."""
+    if not settings.gemini_api_key:
+        raise RuntimeError("GEMINI_API_KEY is not configured")
+    return GeminiModel(
+        client_args={"api_key": settings.gemini_api_key},
+        model_id=settings.gemini_model_id,
     )
+
+
+def build_recipe_agent() -> Agent:
+    """Create the Strands recipe structuring agent backed by Google Gemini."""
     return Agent(
-        model=model,
+        model=build_gemini_model(),
         system_prompt=SYSTEM_PROMPT,
         tools=[read_transcript, extract_cue_frame, inspect_frame],
     )

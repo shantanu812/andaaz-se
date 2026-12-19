@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
+from app.agents.recipe_agent import build_recipe_agent
 from app.lambda_handler import handler
 from app.main import app
 from app.schemas import Ingredient, RecipeCard, Step
@@ -105,3 +106,14 @@ def test_lambda_handler_routes_async_process_event() -> None:
 
     mock_pipeline.assert_called_once_with("abc-123")
     assert json.loads(json.dumps(result)) == {"status": "completed", "recipe_id": "abc-123"}
+
+
+def test_build_recipe_agent_uses_gemini_model() -> None:
+    from strands.models.gemini import GeminiModel
+
+    with patch("app.agents.recipe_agent.settings") as mock_settings:
+        mock_settings.gemini_api_key = "test-key"
+        mock_settings.gemini_model_id = "gemini-2.5-flash"
+        agent = build_recipe_agent()
+
+    assert isinstance(agent.model, GeminiModel)
