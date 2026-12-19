@@ -3,8 +3,12 @@ applications:
   - appRoot: frontend
     frontend:
       phases:
+        preBuild:
+          commands:
+            - echo "Skipping npm install for static frontend"
         build:
-          commands: []
+          commands:
+            - echo "Skipping build step for static frontend"
       artifacts:
         baseDirectory: .
         files:
