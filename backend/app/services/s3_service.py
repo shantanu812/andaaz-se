@@ -2,10 +2,16 @@
 
 from pathlib import Path
 import boto3
+from botocore.config import Config
 
 from app.config import settings
 
-_s3_client = boto3.client("s3", region_name=settings.aws_region)
+_s3_client = boto3.client(
+    "s3",
+    region_name=settings.aws_region,
+    endpoint_url=f"https://s3.{settings.aws_region}.amazonaws.com",
+    config=Config(signature_version="s3v4"),
+)
 
 
 def create_presigned_put_url(
