@@ -3,5 +3,5 @@ window.ANDAAZ_CONFIG = {
   API_BASE_URL:
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
       ? "http://localhost:8000"
-      : "https://your-lambda-function-url.lambda-url.ap-south-1.on.aws",
+      : "https://jxk3sv5gwp3qgatcavtlw7zs340suiwt.lambda-url.ap-south-1.on.aws",
 };
