@@ -3,46 +3,394 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andaaz Se — Voice-to-Recipe Kitchen Agent</title>
+  <title>Andaaz Se — Voice-to-Recipe Indian Kitchen Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="hero">
-      <p class="badge">Voice-to-Recipe Kitchen Agent</p>
-      <h1>Andaaz Se</h1>
-      <p class="subtitle">
-        Upload a short cooking clip with Hindi, Hinglish, or English commentary.
-        We turn kitchen intuition into visual checkpoints and beginner-proof steps.
-      </p>
-    </header>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Andaaz Se Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="M6.5 12a5.5 5.5 0 0 0 11 0" />
+            <path d="M3 12h2M19 12h2" />
+            <path d="M9 8c0-1.4 1.2-2 1.2-3.4" />
+            <path d="M12 7.5c0-1.6 1.2-2.2 1.2-3.8" />
+            <path d="M15 8c0-1.4 1.2-2 1.2-3.4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Andaaz Se</span>
+          <span class="brand-sub">
+            <span class="devanagari" lang="hi">अंदाज़ से</span>
+            <span>&bull; Kitchen Agent</span>
+          </span>
+        </span>
+      </a>
 
-    <section class="card upload-card">
-      <h2>Upload Cooking Video</h2>
-      <label class="file-drop" for="videoInput">
-        <input type="file" id="videoInput" accept="video/*" />
-        <span id="fileName">Choose a short cooking video (.mp4, .mov, .webm)</span>
-      </label>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#showcase" class="nav-link nav-link-hide-sm">Andaaz Translator</a>
+        <a href="#how-it-works" class="nav-link nav-link-hide-sm">How It Works</a>
+        <a href="#saved-cards" class="nav-link">
+          <span class="nav-link-label-hide-xs">Kitchen </span>Cards
+          <span id="savedCountBadge" class="nav-count">0</span>
+        </a>
+        <a href="#kitchen-studio" class="btn btn-primary btn-sm">Upload Clip</a>
+      </nav>
+    </div>
+  </header>
 
-      <button id="uploadBtn" class="btn-primary" type="button">
-        Create Recipe Card
-      </button>
+  <main class="landing-main">
+    <!-- Editorial Split Hero + Interactive Kitchen Studio -->
+    <section class="hero-section">
+      <!-- Subtle Cultural Mandala Watermark -->
+      <svg class="hero-mandala-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="94" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="76" stroke="currentColor" stroke-width="0.8" />
+        <circle cx="100" cy="100" r="56" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 3" />
+        <circle cx="100" cy="100" r="34" stroke="currentColor" stroke-width="0.8" />
+        <g stroke="currentColor" stroke-width="0.7">
+          <path d="M100 6 L112 40 L100 74 L88 40 Z" />
+          <path d="M100 194 L112 160 L100 126 L88 160 Z" />
+          <path d="M6 100 L40 88 L74 100 L40 112 Z" />
+          <path d="M194 100 L160 88 L126 100 L160 112 Z" />
+          <path d="M33 33 L62 50 L80 80 L50 62 Z" />
+          <path d="M167 167 L138 150 L120 120 L150 138 Z" />
+          <path d="M167 33 L150 62 L120 80 L138 50 Z" />
+          <path d="M33 167 L50 138 L80 120 L62 150 Z" />
+        </g>
+      </svg>
 
-      <div id="progressContainer" class="progress-wrap hidden">
-        <div class="progress-bar">
-          <div id="progressFill" class="progress-fill"></div>
+      <div class="hero-copy">
+        <span class="cultural-pill">
+          <span class="devanagari" lang="hi">अंदाज़ से</span>
+          <span>&bull;</span>
+          <span>Hindi &bull; Hinglish &bull; English</span>
+        </span>
+
+        <h1 class="hero-title">
+          Turn your family&rsquo;s <em>andaaz</em> into beginner-proof recipes.
+        </h1>
+
+        <p class="hero-subtitle">
+          Indian home cooking lives in instinct&mdash;&ldquo;thoda sa namak,&rdquo; &ldquo;jab tak ghee chhod de,&rdquo;
+          &ldquo;halka sunehra hone tak.&rdquo; Upload a short cooking clip and our AI pairs spoken intuition with
+          measured ranges, visual pan checkpoints, and a live Kitchen Q&amp;A companion.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-chip">
+            <strong>Intuition &rarr; Measures</strong>
+            <span>Converts &ldquo;ek mutthi&rdquo; &amp; &ldquo;chutki bhar&rdquo; into real spoon &amp; cup ranges.</span>
+          </div>
+          <div class="highlight-chip">
+            <strong>Pan Checkpoints</strong>
+            <span>Extracts exact video frames at color, sizzle, and aroma transitions.</span>
+          </div>
+          <div class="highlight-chip">
+            <strong>Side Kitchen Q&amp;A</strong>
+            <span>Ask about swaps, flame heat, or rescues right beside every step.</span>
+          </div>
         </div>
-        <p id="statusText" class="status-text">Preparing upload...</p>
+
+        <div class="hero-translation-strip" aria-label="Example intuition translation">
+          <span class="strip-quote">&ldquo;Do bade chammach ghee, halka sunehra hone tak&rdquo;</span>
+          <span class="strip-arrow">&rarr;</span>
+          <span class="strip-measured">2 &ndash; 3 tbsp Ghee &bull; Checkpoint @ 0:14</span>
+        </div>
+      </div>
+
+      <!-- Interactive Kitchen Studio Upload Card -->
+      <section id="kitchen-studio" class="studio-card" aria-label="Upload Cooking Video">
+        <div class="studio-card-header">
+          <div>
+            <h2>Kitchen Studio</h2>
+            <p>Drop a cooking clip with spoken commentary to craft your recipe card.</p>
+          </div>
+          <span class="studio-badge-mini">AI Recipe Studio</span>
+        </div>
+
+        <div class="studio-card-body">
+          <div id="uploadComposer">
+            <label id="fileDropZone" class="file-drop" for="videoInput">
+              <input type="file" id="videoInput" accept="video/*" />
+              <span class="drop-icon-ring" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <span id="fileName" class="drop-title">Drop your cooking video here or click to browse</span>
+              <span class="drop-subtitle">Works naturally with Hindi, Hinglish, or English kitchen voiceovers</span>
+              <span class="drop-formats">
+                <span class="format-tag">.MP4</span>
+                <span class="format-tag">.MOV</span>
+                <span class="format-tag">.WEBM</span>
+                <span class="format-tag">.MKV</span>
+              </span>
+            </label>
+
+            <div id="selectedFileBar" class="selected-file-bar hidden">
+              <div class="selected-file-meta">
+                <span class="file-badge-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="23 7 16 12 23 17 23 7" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg>
+                </span>
+                <div class="file-meta-text">
+                  <div id="selectedFileTitle" class="file-meta-name">video.mp4</div>
+                  <div id="selectedFileDetails" class="file-meta-details">Ready to upload</div>
+                </div>
+              </div>
+              <button id="clearFileBtn" type="button" class="btn btn-ghost btn-sm">Change</button>
+            </div>
+
+            <div class="studio-actions">
+              <button id="uploadBtn" class="btn btn-primary" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.8L20 10.7l-5.1 3.7L16.8 20 12 16.5 7.2 20l1.9-5.6L4 10.7l6.1-1.9z" />
+                </svg>
+                <span>Create Recipe Card</span>
+              </button>
+            </div>
+
+            <div class="studio-trust-row">
+              <span>Direct encrypted upload to cloud kitchen</span>
+              <span>Auto-extracts sensory checkpoints</span>
+            </div>
+          </div>
+
+          <!-- Enhanced Multi-Stage Pipeline Loader: Transcribing -> Analyzing -> Creating -->
+          <div id="progressContainer" class="pipeline-wrap hidden" aria-live="polite">
+            <div class="pipeline-hero-loader">
+              <div class="mandala-spinner" aria-hidden="true">
+                <svg class="mandala-ring-outer" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" />
+                  <circle cx="40" cy="4" r="2.2" fill="currentColor" />
+                  <circle cx="40" cy="76" r="2.2" fill="currentColor" />
+                  <circle cx="4" cy="40" r="2.2" fill="currentColor" />
+                  <circle cx="76" cy="40" r="2.2" fill="currentColor" />
+                </svg>
+                <svg class="mandala-ring-inner" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.2" stroke-dasharray="48 128" stroke-linecap="round" />
+                </svg>
+                <div class="mandala-core">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M7 12a5 5 0 0 0 10 0" />
+                    <path d="M12 4v3" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="pipeline-headline-box">
+                <div class="pipeline-top-meta">
+                  <span id="pipelineStatusBadge" class="status-pill">UPLOADING</span>
+                  <span id="elapsedTimer" class="elapsed-timer">00:00</span>
+                </div>
+                <h3 id="pipelineHeadline" class="pipeline-active-title">Preparing your kitchen clip&hellip;</h3>
+                <p id="statusText" class="status-text">Requesting upload URL...</p>
+              </div>
+            </div>
+
+            <div id="uploadMeter" class="upload-meter">
+              <div class="upload-meter-header">
+                <span id="uploadMeterLabel">Uploading video to Amazon S3</span>
+                <span id="uploadPercentText">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="stage-stepper" role="list" aria-label="Recipe creation stages">
+              <div class="stage-rail" aria-hidden="true">
+                <div id="stageRailFill" class="stage-rail-fill"></div>
+              </div>
+
+              <div id="stageTranscribing" class="stage-node" role="listitem">
+                <div class="stage-circle" data-stage-num="1">1</div>
+                <span class="stage-label">Transcribing</span>
+                <span class="stage-sub">Hindi &amp; Hinglish voice</span>
+              </div>
+
+              <div id="stageAnalyzing" class="stage-node" role="listitem">
+                <div class="stage-circle" data-stage-num="2">2</div>
+                <span class="stage-label">Analyzing</span>
+                <span class="stage-sub">Pan frames &amp; cues</span>
+              </div>
+
+              <div id="stageCreating" class="stage-node" role="listitem">
+                <div class="stage-circle" data-stage-num="3">3</div>
+                <span class="stage-label">Creating</span>
+                <span class="stage-sub">Structuring recipe card</span>
+              </div>
+            </div>
+
+            <div class="pipeline-tip-box">
+              <span class="pipeline-tip-badge">Chef&rsquo;s Note:</span>
+              <span id="pipelineTipText">Listening for spoken intuition cues like &ldquo;chutki bhar&rdquo; and &ldquo;halka sunehra&rdquo;.</span>
+            </div>
+
+            <div id="pipelineErrorActions" class="pipeline-error-actions hidden">
+              <button id="retryUploadBtn" type="button" class="btn btn-secondary btn-sm">
+                Upload Another Video
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Interactive Andaaz Translator Showcase -->
+    <section id="showcase" class="landing-section">
+      <div class="ornament-divider" aria-hidden="true">&#9670;</div>
+      <header class="section-header">
+        <span class="section-kicker">Why Andaaz Se</span>
+        <h2 class="section-title">From Spoken Intuition to Visual Certainty</h2>
+        <p class="section-desc">
+          Explore how everyday Indian kitchen commentary is translated into precise, repeatable checkpoints.
+        </p>
+      </header>
+
+      <div class="showcase-tabs" role="tablist" aria-label="Sample recipe translations">
+        <button type="button" class="showcase-tab is-active" data-sample="halwa" role="tab" aria-selected="true">
+          Gajar Ka Halwa
+        </button>
+        <button type="button" class="showcase-tab" data-sample="tadka" role="tab" aria-selected="false">
+          Desi Ghee Tadka
+        </button>
+        <button type="button" class="showcase-tab" data-sample="chai" role="tab" aria-selected="false">
+          Adrak Masala Chai
+        </button>
+      </div>
+
+      <div class="showcase-grid" aria-live="polite">
+        <div class="showcase-spoken">
+          <div>
+            <span class="showcase-label">Spoken Audio Cue</span>
+            <p id="showcaseQuote" class="showcase-quote">
+              &ldquo;Ab isme do bade chammach ghee daalo, aur jab tak gajar ghee na chhod de tab tak madhyam aanch par bhuno.&rdquo;
+            </p>
+          </div>
+          <span id="showcaseLangTag" class="showcase-meta-tag">Hinglish Audio &bull; Captured @ 0:14</span>
+        </div>
+
+        <div class="showcase-bridge" aria-hidden="true">
+          <div class="showcase-bridge-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </div>
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Andaaz AI</span>
+        </div>
+
+        <div class="showcase-output">
+          <div class="showcase-output-grid">
+            <div class="showcase-stat">
+              <small>Practical Range</small>
+              <strong id="showcaseMeasure">2 &ndash; 3 tbsp Desi Ghee</strong>
+            </div>
+            <div class="showcase-stat">
+              <small>Sensory Check</small>
+              <strong id="showcaseSensory">Ghee glistens along kadhai edges; sweet toasted aroma</strong>
+            </div>
+          </div>
+          <div id="showcaseWarning" class="showcase-warning-chip">
+            Watch out: Keep flame medium-low so grated carrots caramelize without scorching at the base.
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Recent Kitchen Cards</h2>
-      <ul id="recentRecipesList" class="ingredients-list">
-        <li>Loading saved recipes...</li>
+    <!-- How It Works -->
+    <section id="how-it-works" class="landing-section">
+      <header class="section-header">
+        <span class="section-kicker">Three Simple Rituals</span>
+        <h2 class="section-title">Cook Like Someone Who Grew Up Watching</h2>
+        <p class="section-desc">
+          Built for home cooks, students away from home, and family recipes handed down over phone calls.
+        </p>
+      </header>
+
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="process-step-num">1</span>
+          <h3>Speak Naturally While Cooking</h3>
+          <p>
+            Record a quick clip in Hindi, Hinglish, or English&mdash;no measuring spoons needed while filming.
+            Say &ldquo;thoda sa&rdquo; or &ldquo;ek katori&rdquo; just like you always do.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-step-num">2</span>
+          <h3>AI Extracts Pan Checkpoints</h3>
+          <p>
+            Our pipeline transcribes multilingual audio, pulls exact video frames at visual changes,
+            and translates vague measurements into beginner-safe ranges.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-step-num">3</span>
+          <h3>Swipe Cards &amp; Ask Your Side Chef</h3>
+          <p>
+            Swipe through photo-backed step cards right by the stove and chat with the side-panel Kitchen
+            Q&amp;A helper whenever you need ingredient swaps or heat advice.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Saved Kitchen Cards Gallery -->
+    <section id="saved-cards" class="landing-section">
+      <header class="section-header section-header-split">
+        <div>
+          <span class="section-kicker">Family Recipe Archive</span>
+          <h2 class="section-title">Recent Kitchen Cards</h2>
+          <p class="section-desc">Open any generated recipe card to swipe step checkpoints or ask the Q&amp;A agent.</p>
+        </div>
+
+        <div class="gallery-controls">
+          <label for="recipeSearchInput" class="sr-only">Filter recipes</label>
+          <input
+            type="search"
+            id="recipeSearchInput"
+            class="gallery-search"
+            placeholder="Search saved dishes..."
+          />
+        </div>
+      </header>
+
+      <ul id="recentRecipesList" class="recipes-gallery">
+        <li class="gallery-skeleton" aria-hidden="true"></li>
+        <li class="gallery-skeleton" aria-hidden="true"></li>
+        <li class="gallery-skeleton" aria-hidden="true"></li>
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Andaaz Se</strong> &bull; <span class="devanagari" lang="hi">अंदाज़ से</span> &mdash; Preserving Indian home-cooking intuition through visual checkpoints.
+      </div>
+      <div>
+        Voice-to-Recipe Kitchen Agent &bull; Hinglish + Visual AI
+      </div>
+    </div>
+  </footer>
 
   <script src="js/config.js"></script>
   <script src="js/upload.js"></script>

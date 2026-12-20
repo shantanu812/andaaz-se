@@ -4,44 +4,226 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recipe Card — Andaaz Se</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
-  <main class="container">
-    <nav class="top-nav">
-      <a href="index.html" class="back-link">&larr; Upload Another Recipe</a>
-    </nav>
+<body class="recipe-page">
+  <header class="recipe-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="back-pill">
+        <span aria-hidden="true">&larr;</span>
+        <span>Kitchen Studio</span>
+      </a>
 
-    <header class="recipe-header">
-      <h1 id="recipeTitle">Loading recipe...</h1>
-      <span id="recipeStatus" class="status-pill">LOADING</span>
-    </header>
+      <div class="topbar-title-group">
+        <h1 id="recipeTitle" class="topbar-recipe-title">Loading recipe&hellip;</h1>
+        <span id="recipeStatus" class="status-pill">LOADING</span>
+        <span id="recipeMeta" class="topbar-meta"></span>
+      </div>
+    </div>
 
-    <section class="card">
-      <h2>Ingredients (Andaaz &rarr; Practical Ranges)</h2>
-      <ul id="ingredientsList" class="ingredients-list"></ul>
+    <div class="topbar-right">
+      <div class="mobile-view-switch" role="tablist" aria-label="Recipe view switch">
+        <button id="viewStepsBtn" type="button" class="view-switch-btn is-active" role="tab" aria-selected="true">
+          Step Cards
+        </button>
+        <button id="viewIngredientsBtn" type="button" class="view-switch-btn" role="tab" aria-selected="false">
+          Ingredients
+        </button>
+      </div>
+
+      <button id="shareRecipeBtn" type="button" class="btn btn-secondary btn-sm" title="Copy recipe link">
+        Share
+      </button>
+
+      <button id="qaDrawerOpenBtn" type="button" class="btn btn-primary btn-sm qa-mobile-toggle">
+        Kitchen Q&amp;A
+      </button>
+    </div>
+  </header>
+
+  <main id="recipeStudio" class="recipe-studio">
+    <!-- Loading / Processing / Error state when recipe is not yet READY -->
+    <section id="recipeStateOverlay" class="recipe-state-card hidden" aria-live="polite">
+      <div class="mandala-spinner" style="margin: 0 auto 1rem;" aria-hidden="true">
+        <svg class="mandala-ring-outer" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" />
+        </svg>
+        <svg class="mandala-ring-inner" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.2" stroke-dasharray="48 128" stroke-linecap="round" />
+        </svg>
+        <div class="mandala-core">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14" />
+            <path d="M7 12a5 5 0 0 0 10 0" />
+          </svg>
+        </div>
+      </div>
+      <h2 id="stateOverlayTitle" class="pipeline-active-title">Preparing your recipe card&hellip;</h2>
+      <p id="stateOverlayText" class="status-text">Fetching checkpoints and measured ranges.</p>
+      <div id="stateOverlayStepper" class="stage-stepper hidden" style="margin-top: 1.25rem;">
+        <div class="stage-rail" aria-hidden="true">
+          <div id="recipeRailFill" class="stage-rail-fill"></div>
+        </div>
+        <div id="recipeStageTranscribing" class="stage-node">
+          <div class="stage-circle">1</div>
+          <span class="stage-label">Transcribing</span>
+        </div>
+        <div id="recipeStageAnalyzing" class="stage-node">
+          <div class="stage-circle">2</div>
+          <span class="stage-label">Analyzing</span>
+        </div>
+        <div id="recipeStageCreating" class="stage-node">
+          <div class="stage-circle">3</div>
+          <span class="stage-label">Creating</span>
+        </div>
+      </div>
+      <div style="margin-top: 1.25rem;">
+        <a href="index.html" class="btn btn-secondary btn-sm">Back to Kitchen Studio</a>
+      </div>
     </section>
 
-    <section class="steps-section">
-      <h2>Visual Checkpoints &amp; Steps</h2>
-      <div id="stepsContainer" class="steps-grid"></div>
+    <!-- Left Column: Ingredients Checklist -->
+    <section id="ingredientsPanel" class="ingredients-panel" aria-label="Ingredients">
+      <div class="panel-header">
+        <div>
+          <h2>Ingredients</h2>
+          <p class="panel-sub">Andaaz &rarr; Practical Ranges</p>
+        </div>
+        <span id="prepCounter" class="prep-counter">0 / 0 prepped</span>
+      </div>
+      <div class="ingredients-scroll">
+        <ul id="ingredientsList" class="ingredients-list"></ul>
+      </div>
     </section>
 
-    <aside class="card qa-drawer">
-      <h2>Kitchen Q&amp;A Helper</h2>
-      <p class="subtitle">Ask about ingredient swaps, flame level, or sensory cues.</p>
-      <div id="qaHistory" class="qa-history"></div>
+    <!-- Center Stage: Swipeable Step Cards Deck -->
+    <section id="deckStage" class="deck-stage" aria-label="Visual Checkpoint Steps">
+      <div class="deck-header-bar">
+        <div class="deck-title-wrap">
+          <h2>Visual Checkpoints</h2>
+          <span id="stepCounterBadge" class="step-counter-badge">Step 0 of 0</span>
+        </div>
+        <span class="swipe-hint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Swipe cards or use arrow keys
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </span>
+      </div>
+
+      <div id="stepPillsRail" class="step-pills-rail" role="tablist" aria-label="Jump to cooking step"></div>
+
+      <div class="swipe-viewport-wrap">
+        <button id="edgePrevBtn" type="button" class="deck-edge-arrow deck-edge-prev" aria-label="Previous step">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div id="swipeViewport" class="swipe-viewport">
+          <div id="stepsContainer" class="swipe-track"></div>
+        </div>
+
+        <button id="edgeNextBtn" type="button" class="deck-edge-arrow deck-edge-next" aria-label="Next step">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="deck-footer-controls">
+        <button id="prevStepBtn" type="button" class="btn btn-secondary btn-sm">
+          &larr; Previous
+        </button>
+        <div id="deckDots" class="deck-dots" aria-label="Step indicators"></div>
+        <button id="nextStepBtn" type="button" class="btn btn-primary btn-sm">
+          Next Step &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Side Column: Kitchen Q&A Agent -->
+    <div id="qaBackdrop" class="qa-backdrop hidden"></div>
+    <aside id="qaSidebar" class="qa-sidebar" aria-label="Kitchen Q&amp;A Helper">
+      <div class="qa-sidebar-header">
+        <div class="qa-agent-identity">
+          <span class="qa-agent-avatar" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <div>
+            <h2>Kitchen Q&amp;A Helper</h2>
+            <span class="qa-live-status">
+              <span class="qa-live-dot" aria-hidden="true"></span>
+              Grounded in this recipe
+            </span>
+          </div>
+        </div>
+        <button id="qaDrawerCloseBtn" type="button" class="btn btn-ghost btn-sm qa-close-mobile" aria-label="Close Q&amp;A panel">
+          &times;
+        </button>
+      </div>
+
+      <div class="qa-prompts-strip" aria-label="Quick cooking questions">
+        <button type="button" class="qa-prompt-chip" data-question="What ingredient substitutes work well for this dish?">
+          Ingredient swaps?
+        </button>
+        <button type="button" class="qa-prompt-chip" data-question="What flame or heat level should I use and when?">
+          Flame level?
+        </button>
+        <button type="button" class="qa-prompt-chip" data-question="How do I know for sure when this dish is cooked properly?">
+          Doneness cues?
+        </button>
+        <button type="button" class="qa-prompt-chip" data-question="What if it starts sticking to the pan or burning?">
+          Rescue if sticking?
+        </button>
+      </div>
+
+      <div id="qaHistory" class="qa-history">
+        <div class="qa-welcome">
+          <strong>Namaste! Need a kitchen check?</strong>
+          Ask about ingredient substitutions, spice balance, flame adjustments, or what your pan should look like right now.
+        </div>
+      </div>
+
       <form id="qaForm" class="qa-form">
+        <label for="qaInput" class="sr-only">Ask a cooking question</label>
         <input
           type="text"
           id="qaInput"
-          placeholder="e.g., I don't have khoya, what can I substitute?"
+          placeholder="Ask about swaps, flame, or texture&hellip;"
+          autocomplete="off"
           required
         />
-        <button type="submit" class="btn-primary">Ask</button>
+        <button id="qaSubmitBtn" type="submit" class="btn btn-primary qa-send-btn" aria-label="Send question">
+          Ask
+        </button>
       </form>
     </aside>
   </main>
+
+  <!-- Lightbox Modal for Pan Checkpoint Frame Inspection -->
+  <div id="lightboxModal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Visual checkpoint zoom" />
+      <div class="lightbox-caption">
+        <span id="lightboxCaption">Visual Checkpoint</span>
+        <button id="lightboxCloseBtn" type="button" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
   <script src="js/recipe.js"></script>
